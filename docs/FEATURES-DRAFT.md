@@ -1,0 +1,89 @@
+# Feature Draft (v2 ideas)
+
+Status: draft · 2026-12-23 · not scheduled
+
+## 1. Support older EA FC games
+
+Goal: pick a game (FC 27, FC 26, FC 25 …) and manage its squads too.
+
+- Each game has its own save title IDs on PS4 (e.g. FC 27 = `CUSA57220`) and
+  its own T3DB schema version. Build a per-game adapter table:
+  `{ name, saveTitleIds[], dataFormat, rosterManifest, editorUrl }`.
+- Core already takes any DATA that passes the layout rules; the adapter only
+  supplies discovery (which savedata dirs belong to the game) and the
+  roster source.
+- RosterForge already documents `--game fc26`; older games need their own
+  manifest/format checks.
+- Risk: schema drift between games; verify each game's DATA with
+  `squadpatch verify` before offering it.
+- Milestone: M6.
+
+## 2. In-app update
+
+Goal: "Update available" → download the new PKG → install without a PC.
+
+- Pattern proven by FPKGi+ / SSPI: the app checks a GitHub release (JSON),
+  downloads the PKG to `/data/pkg`, then asks the system package installer
+  to install it (GoldHEN BGFT / `sceBgftServiceInt`), then restarts.
+- Needs: a release JSON on our GitHub repo, semver compare, progress UI,
+  and a failure path (keep current version).
+- Risk: self-replacement while running; FPKGi+ solves it with a background
+  service. Start simple: download + install + tell the user to relaunch.
+- Milestone: M7.
+
+## 3. EA icon / branding
+
+Goal: recognisable icon.
+
+- We can draw an "EA FC"-inspired icon (colours/shape), but using EA's actual
+  logo/wordmark is a trademark issue for a public release.
+- Proposal: original icon (football + save disk + squad grid), maybe an
+  optional user-supplied icon. Keep "not affiliated with EA" in the app.
+- Milestone: with M2 polish.
+
+## 4. Detect installed EA games + versions, choose update
+
+Goal: on launch show "FC 27 v1.07 (CUSA57220) found" and let the user pick
+which game/patch to manage.
+
+- Read `/user/appmeta/<TITLEID>/param.sfo` over the save-data APIs
+  (TITLE, VERSION, ATTRIBUTE/APP_TYPE) to detect installed games and versions.
+- Map title IDs to game names with a small built-in table (extendable).
+- "Which update to download" = the squad/roster source picker filtered by the
+  detected game + version compatibility (`dbMajor` check already designed).
+- Milestone: M6.
+
+## 5. EA FC-style background
+
+Goal: the app looks like it belongs in the FC universe.
+
+- SDL2 background art (original design: pitch lines, gradient, glass cards),
+  drawn behind the jar/menu UI. Apollo already supports a custom background
+  (`background_uri`), so this can be a bundled asset first, custom rendering
+  later.
+- Milestone: M2 polish.
+
+## 6. Completion toast/modal
+
+Goal: clear feedback.
+
+- Toast: "Squads installed in <slot> · 42.3 MB · 1m 12s".
+- Error modal with the exact stage + code and a "Restore backup" button.
+- Apollo already has `show_message()` dialogs to build on.
+- Milestone: M3.
+
+## 7. Changelog + release notes on first open
+
+Goal: after an update, show "What's new" once.
+
+- Store `last_seen_version` in `settings.ini`; on launch compare with the
+  app version; if newer, show a dismissible modal with the changelog
+  (bundled CHANGELOG.md rendered as plain text, or a small JSON).
+- Milestone: M7 with in-app update.
+
+## Priority proposal
+
+1. M3 core install flow (EA roster + local file + save picker + backup)
+2. M2 polish: background, icon, completion modal
+3. M6 multi-game support + installed-game detection
+4. M7 in-app update + changelog modal
