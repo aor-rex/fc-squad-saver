@@ -51,7 +51,7 @@ Every row carries: `kind` (ea | community), `author`, `date`, `dbMajor`
   game: FC 27/26 verified; FC 25/24 to be checked; FIFA 23 dead since
   2025-10-30).
 - **Community rows** come from the list server / Apollo save DB / local
-  inbox, with the author's name and the file's date so the user can judge
+  local folder, with the author's name and the file's date so the user can judge
   freshness.
 - **Compatibility badge:** compare the entry's `dbMajor` with the save's
   schema (and the installed game version from `param.sfo`) and show

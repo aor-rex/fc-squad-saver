@@ -91,7 +91,7 @@ Consequences for the fork:
    - Footer: free space, selected slot, "Backup will be created"
 3. **Source picker**
    - EA latest (shows date/dbMajor after manifest fetch)
-   - Local files found under `/data/SquadSaver/inbox/` (uploaded by FTP from PC)
+   - Local files found under `/data/SquadSaver/local/` (uploaded by FTP from PC)
 4. **Apply** (progress + log)
    - download → decode → validate → backup → mount RW → write DATA/INDEX/NAME → update SFO → unmount → verify hash
 5. **Done / error** with "Restore backup" shortcut on failure.
@@ -101,7 +101,7 @@ Consequences for the fork:
 
 ```
 /data/SquadSaver/
-  inbox/                 local squad files (DATA/INDEX/NAME[/sce_sys never touched])
+  local/                 local squad files (DATA/INDEX/NAME[/sce_sys never touched])
   roster/                EA manifest cache + downloaded roster bin
   backups/<unix-ts>/<slot>/   DATA, INDEX, NAME, meta.txt
   settings.ini
@@ -119,7 +119,7 @@ Consequences for the fork:
 ## 7. Sources
 
 - **v1:** EA `rosterupdate.xml` (PS4 entry) → roster bin.
-- **v1:** local file set from inbox.
+- **v1:** local file set from the local folder.
 - **v2:** list server JSON (schema in DESIGN.md 5.4) — optional.
 
 ## 8. Testing
