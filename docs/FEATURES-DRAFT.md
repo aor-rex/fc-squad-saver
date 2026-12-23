@@ -32,6 +32,48 @@ Older games' EA manifests may be offline; community squad files and the
 Apollo save DB remain. Each game needs its own save title IDs, a format
 verify pass, and a roster/local-file source decision.
 
+### Refined source picker (per game)
+
+When a game is detected on the PS4, the app shows a single list of squad
+sources for *that* game, each with a provenance label:
+
+```
+EA FC 26 · v1.05 (CUSA...)
+  ▸ EA update        db 502 · 2026-12-23        [official]
+  ▸ PSPulse          db 502 · 2026-12-10        [community · verified]
+  ▸ Xplains          db 501 · 2026-10-11        [community · fan-made]
+```
+
+Every row carries: `kind` (ea | community), `author`, `date`, `dbMajor`
+(or game version), `size`, source URL and a verified SHA-256 when known.
+
+- **EA rows** come from the live manifest (only where EA still serves the
+  game: FC 27/26 verified; FC 25/24 to be checked; FIFA 23 dead since
+  2025-10-30).
+- **Community rows** come from the list server / Apollo save DB / local
+  inbox, with the author's name and the file's date so the user can judge
+  freshness.
+- **Compatibility badge:** compare the entry's `dbMajor` with the save's
+  schema (and the installed game version from `param.sfo`) and show
+  `match` / `older` / `unknown` before the user picks one.
+- Selection order: **game → source (EA/community) → target save slot →
+  apply**. The save picker stays mandatory.
+
+Extended list-server item schema:
+
+```json
+{
+  "game": "fc26",
+  "kind": "community",
+  "author": "PSPulse",
+  "date": "2026-12-10",
+  "dbMajor": 502,
+  "title": "PSPulse 2026-12-10",
+  "files": { "DATA": "https://…", "INDEX": "https://…", "NAME": "https://…" },
+  "sha256": { "DATA": "…" }
+}
+```
+
 ## 2. In-app update
 
 Goal: "Update available" → download the new PKG → install without a PC.
