@@ -167,6 +167,8 @@ Recommended split:
 
 - `.github/workflows/core.yml` (added): builds + tests the portable C core on
   every push - fast, no PS4 deps.
-- `ps4-pkg.yml` (later): manual `workflow_dispatch` + tag trigger, cached
-  toolchain/deps, uploads the PKG as an artifact. Enable once the fork source
-  and the custom UI are in the repo.
+- `ps4-pkg.yml` (deferred): **do not add until the app has been tested on the
+  PS4.** Once the rebranded build is confirmed working on hardware, add it as a
+  manual `workflow_dispatch` + tag trigger with cached toolchain/deps, uploading
+  the PKG as an artifact. It also needs the fork source and custom UI committed
+  to the repo first.
