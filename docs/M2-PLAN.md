@@ -144,3 +144,29 @@ Consequences for the fork:
 - Apollo's SDL2 menu code reuse: how much is menu-driven vs generic? (Inspect on fork.)
 - Does `orbis_SaveMount` RW work on the user's firmware for CUSA57220? (Apollo already imported one successfully.)
 - PS4 TLS: Apollo's curl has CA support? If not, ship a CA bundle like FPKGi+.
+
+## 11. GitHub Actions for the PS4 package
+
+Possible (Apollo itself builds its PKG in GitHub Actions: `.github/workflows/build.yml`
+in the Apollo repo). The PS4 build needs:
+
+1. **Toolchain:** download the OpenOrbis toolchain release (Apollo CI uses
+   `illusion0001/OpenOrbis-PS4-Toolchain@0.0.1.416`).
+2. **LLVM/clang + ld.lld** on the runner (Apollo CI installs LLVM 12; modern
+   runners have clang/lld).
+3. **Dependencies:** ~11 libraries built from source (Apollo CI clones each
+   repo and builds it) - 20-40 min on a cold runner, seconds with caching.
+4. **Our fork source committed** to this repo (the Apollo tree is currently
+   local-only under `vendor/`), or a workflow that clones upstream Apollo and
+   applies our patch file.
+5. **Packaging tool:** PkgTool needs `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`
+   and OpenSSL 1.1 on the runner (Ubuntu 22.04 ships libssl3; install
+   libssl1.1 or use an older image).
+
+Recommended split:
+
+- `.github/workflows/core.yml` (added): builds + tests the portable C core on
+  every push - fast, no PS4 deps.
+- `ps4-pkg.yml` (later): manual `workflow_dispatch` + tag trigger, cached
+  toolchain/deps, uploads the PKG as an artifact. Enable once the fork source
+  and the custom UI are in the repo.
