@@ -18,6 +18,20 @@ Goal: pick a game (FC 27, FC 26, FC 25 …) and manage its squads too.
   `squadpatch verify` before offering it.
 - Milestone: M6.
 
+### What exists per game (researched 2026-12-23)
+
+| Game | PS4 title IDs seen | Squad source available | Notes |
+|---|---|---|---|
+| FC 27 | `CUSA57220` | EA manifest (live, db 598) + PSPulse packs | current target |
+| FC 26 | (detect via appmeta) | **EA manifest live** (`eafc26.content...`, db 502, verified today); RosterForge supports `--game fc26` | best candidate for the second supported game |
+| FC 25 | `CUSA46399` (EUR), `CUSA46398` (US) | Community packs (BlackArch/PSPulse), Apollo save DB | squad files reportedly CUSA-independent |
+| FC 24 | `CUSA40325` | Apollo save DB + community packs | |
+| FIFA 23 | `CUSA31875` | Apollo save DB (Settings + Squads) + community packs | oldest; format checks needed |
+
+Older games' EA manifests may be offline; community squad files and the
+Apollo save DB remain. Each game needs its own save title IDs, a format
+verify pass, and a roster/local-file source decision.
+
 ## 2. In-app update
 
 Goal: "Update available" → download the new PKG → install without a PC.
