@@ -89,9 +89,20 @@ index 0000000..916e914
 +
 +#endif
 diff --git a/include/saves.h b/include/saves.h
-index 5f86ef3..aa6990c 100644
+index 5f86ef3..069ad5e 100644
 --- a/include/saves.h
 +++ b/include/saves.h
+@@ -9,8 +9,8 @@
+ #define APOLLO_APP_PATH			"/data/apollo/debug/"
+ #define APOLLO_SETTING_PATH		"/mnt/sandbox/LOAD00044_000%s/"
+ #else
+-#define APOLLO_APP_PATH			"/mnt/sandbox/APOL00004_000/app0/assets/"
+-#define APOLLO_SETTING_PATH		"/mnt/sandbox/APOL00004_000%s/"
++#define APOLLO_APP_PATH			"/mnt/sandbox/FCSQ00001_000/app0/assets/"
++#define APOLLO_SETTING_PATH		"/mnt/sandbox/FCSQ00001_000%s/"
+ #endif
+ 
+ #define APOLLO_USER_PATH		APOLLO_PATH "%08x/"
 @@ -101,6 +101,8 @@ enum cmd_code_enum
      CMD_IMPORT_DATA_FILE,
      CMD_DELETE_SAVE,
